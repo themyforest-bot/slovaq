@@ -24,6 +24,17 @@
 
 /* Slovaq AI conversation */
 .ai-chat{display:flex;flex-direction:column;gap:12px}.ai-top{display:flex;align-items:center;gap:12px}.ai-avatar{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-size:22px;flex:none}.ai-messages{display:flex;flex-direction:column;gap:10px;max-height:52vh;overflow:auto;padding:4px 2px}.ai-msg{max-width:88%;padding:12px 14px;border-radius:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.ai-msg.bot{align-self:flex-start;background:var(--soft, #f1f5f9);border:1px solid var(--line)}.ai-msg.user{align-self:flex-end;background:#2563eb;color:#fff}.ai-msg small{display:block;opacity:.7;font-size:11px;margin-bottom:4px}.ai-compose{display:flex;gap:8px;align-items:flex-end}.ai-compose textarea{flex:1;min-width:0;resize:vertical;min-height:48px;max-height:130px;padding:13px;border:1px solid var(--line);border-radius:14px;font:inherit;background:var(--card,#fff);color:inherit}.ai-tools{display:flex;gap:8px;flex-wrap:wrap}.ai-config{display:grid;gap:8px}.ai-config input{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card,#fff);color:inherit}.ai-status{font-size:12px;color:var(--muted)}.ai-msg.error{border:1px solid #ef4444}
+.ai-learning-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.ai-learning-tools .btn{flex:1 1 135px}
+.ai-error-panel{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card,#fff)}
+.ai-error-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ai-error-list{display:grid;gap:8px;margin-top:10px}
+.ai-error-item{padding:10px;border-radius:11px;background:var(--soft,#f1f5f9);border:1px solid var(--line)}
+.ai-error-item .wrong{color:#dc2626;font-weight:650}
+.ai-error-item .right{color:#16a34a;font-weight:650}
+.ai-error-meta{font-size:11px;color:var(--muted);margin-top:5px}
+.ai-error-empty{font-size:13px;color:var(--muted);padding:8px 0}
+
 </style><style>
 /* Slovaq home refresh — editorial dashboard */
 .home-redesign{gap:17px;padding-top:2px}
@@ -413,6 +424,24 @@ details.gram[open]{border-color:var(--blue)}
 .daily-progress{height:7px;background:var(--line);border-radius:20px;overflow:hidden;margin:15px 0}.daily-progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#2678db,#45b9a2);transition:width .3s}
 .daily-list{display:grid;gap:9px}.daily-task{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;border:1px solid var(--line);border-radius:15px;background:var(--card)}.daily-task-main{display:flex;align-items:center;gap:11px;min-width:0;color:inherit;text-decoration:none}.daily-task-main>span:last-child{display:grid;gap:3px}.daily-task-main b{font-size:.88rem}.daily-task-main small{font-size:.73rem;color:var(--muted)}.daily-task-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:var(--bg-soft);color:var(--accent);flex:none}.daily-claim{border:0;border-radius:11px;padding:8px 11px;background:var(--accent);color:white;font-weight:750;font-size:.75rem;white-space:nowrap;cursor:pointer}.daily-claim small{display:block;font-size:.62rem;opacity:.85}.daily-check{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#d9f6e8;color:#16834f;font-weight:900;flex:none}.daily-task.is-done{opacity:.72}.daily-task.is-done b{text-decoration:line-through}.daily-foot{font-size:.75rem;color:var(--muted);margin-top:13px}
 @media(max-width:480px){.daily-missions{padding:14px!important}.daily-task{padding:9px}.daily-claim{padding:7px 8px}.daily-task-main small{max-width:175px}}
+
+/* Slovaq learning upgrade: analytics, adaptive practice and AI roleplay */
+.analytics-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:14px}
+.analytics-stats>div{background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.analytics-stats b{display:block;font-size:1.25rem;overflow-wrap:anywhere}
+.analytics-stats small{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}
+.analytics-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;height:142px;align-items:end;margin-top:14px}
+.analytics-day{display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;min-width:0}
+.analytics-bar-wrap{height:94px;width:100%;display:flex;align-items:end;background:var(--bg-soft);border-radius:9px;overflow:hidden}
+.analytics-bar-wrap i{display:block;width:100%;min-height:3px;background:linear-gradient(180deg,var(--accent),#45b9a2);border-radius:9px}
+.analytics-day b{font-size:.72rem}.analytics-day small{font-size:.68rem;color:var(--muted)}
+.analytics-progress{height:9px;background:var(--line);border-radius:20px;overflow:hidden;margin:13px 0 8px}
+.analytics-progress i{display:block;height:100%;background:var(--accent);border-radius:20px}
+.analytics-weak{display:grid;gap:8px;margin:12px 0}
+.analytics-weak>div{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg-soft)}
+.analytics-weak b,.analytics-weak small{display:block}.analytics-weak b{font-size:.85rem}.analytics-weak small{color:var(--muted);margin-top:4px;font-size:.75rem}
+.ai-scenarios{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.ai-scenarios>.ai-learning-tools{margin-top:8px}
+@media(max-width:520px){.analytics-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-chart{gap:5px}.analytics-day small{font-size:.62rem}}
 </style>
 
 <div id="app"></div>
@@ -493,7 +522,7 @@ function sayTTS(text){
 
 /* ---------- состояние ---------- */
 var KEY='po-slovensky-v1';
-function defaults(){return {level:'A0',goal:100,xp:{},last:null,streak:0,lessons:{},ff:{},dia:{ok:0,seen:0,best:0},srs:{},slow:false};}
+function defaults(){return {level:'A0',goal:100,xp:{},last:null,streak:0,lessons:{},ff:{},dia:{ok:0,seen:0,best:0},srs:{},slow:false,mistakes:[],exams:[],practiceStats:{}};}
 function load(){
   try{var j=JSON.parse(localStorage.getItem(KEY));if(j&&typeof j==='object'){var d=defaults();for(var k in j){d[k]=j[k];}return d;}}catch(e){}
   return defaults();
@@ -506,6 +535,19 @@ function yest(){var d=new Date();d.setDate(d.getDate()-1);return dstr(d);}
 function addXP(n){var t=today();if(S.last!==t){S.streak=(S.last===yest())?S.streak+1:1;S.last=t;}S.xp[t]=(S.xp[t]||0)+n;save();}
 function streak(){return (S.last===today()||S.last===yest())?S.streak:0;}
 function xpToday(){return S.xp[today()]||0;}
+
+function missionProgress(id,amount){
+  var key=today(),targets={words:5,lesson:1,voice:5};
+  if(!S.dailyMissions||S.dailyMissions.date!==key)S.dailyMissions={date:key,done:{},counts:{}};
+  if(!S.dailyMissions.counts)S.dailyMissions.counts={};
+  if(S.dailyMissions.done[id])return;
+  S.dailyMissions.counts[id]=(S.dailyMissions.counts[id]||0)+(amount||1);
+  if(S.dailyMissions.counts[id]>=(targets[id]||1)){
+    S.dailyMissions.done[id]=true;addXP(5);toast('Ежедневная миссия выполнена · +5 XP!');
+  }
+  save();
+}
+
 
 /* ---------- контент: уроки ---------- */
 var LESSONS=[
@@ -1720,7 +1762,7 @@ function blocks(bs){
 
 /* ---------- квиз-движок ---------- */
 function startQuiz(cfg){
-  var items=cfg.items.map(function(it){var c={};for(var k in it){c[k]=it[k];}c.o=shuf(it.o);return c;});
+  var items=cfg.items.map(function(it){var c={};for(var k in it){c[k]=it[k];}c.o=it.o?shuf(it.o):[];return c;});
   Q={title:cfg.title,items:items,i:0,pick:null,score:0,xp:0,done:false,onFinish:cfg.onFinish,restart:cfg.restart,backHref:cfg.backHref,backText:cfg.backText};
   drawStage();
 }
@@ -1735,13 +1777,17 @@ function quizHTML(){
   var it=Q.items[Q.i],picked=Q.pick!==null;
   var h='<div class="qhead"><div class="bar"><i style="width:'+Math.round(Q.i/n*100)+'%"></i></div><span>'+(Q.i+1)+'/'+n+'</span></div>';
   h+='<div class="qcard"><div class="qp">'+it.p+'</div>'+(it.s?'<div class="qsub">'+it.s+'</div>':'')+(it.hear?'<div style="margin-top:10px">'+sayBtn(it.hear)+'</div>':'')+'</div>';
-  h+='<div class="opts">'+it.o.map(function(o,k){
-    var cls='';
-    if(picked){if(o===it.a){cls=' ok';}else if(k===Q.pick){cls=' bad';}}
-    return '<button class="opt'+cls+'" data-act="pick" data-k="'+k+'"'+(picked?' disabled':'')+'>'+esc(o)+'</button>';
-  }).join('')+'</div>';
+  if(it.type==='text'){
+    if(!picked)h+='<form data-act="examText" class="exam-writing"><label for="examTextAnswer"><b>Напиши ответ по-словацки</b></label><input id="examTextAnswer" autocomplete="off" placeholder="Твой ответ…" required><button class="btn full" type="submit">Проверить ответ</button></form>';
+  }else{
+    h+='<div class="opts">'+it.o.map(function(o,k){
+      var cls='';
+      if(picked){if(o===it.a){cls=' ok';}else if(k===Q.pick){cls=' bad';}}
+      return '<button class="opt'+cls+'" data-act="pick" data-k="'+k+'"'+(picked?' disabled':'')+'>'+esc(o)+'</button>';
+    }).join('')+'</div>';
+  }
   if(picked){
-    var ok=it.o[Q.pick]===it.a;
+    var ok=it.type==='text'?(norm(Q.pick)===norm(it.a)||strip(norm(Q.pick))===strip(norm(it.a))):it.o[Q.pick]===it.a;
     h+='<div class="fb '+(ok?'ok':'bad')+'" id="fb"><h3>'+(ok?'Верно, +10 XP':'Правильный ответ: '+esc(it.a))+'</h3><div>'+it.e+'</div><div class="row">'+
       (it.say?sayBtn(it.say):'')+'<button class="btn" data-act="next">'+(Q.i+1>=n?'Результат':'Дальше')+' '+ico('right')+'</button></div></div>';
   }
@@ -1776,25 +1822,65 @@ function methodHTML(){
 }
 function dailyMissionView(){
   var key=today();
-  if(!S.dailyMissions||S.dailyMissions.date!==key)S.dailyMissions={date:key,done:{}};
+  if(!S.dailyMissions||S.dailyMissions.date!==key)S.dailyMissions={date:key,done:{},counts:{}};
+  if(!S.dailyMissions.counts)S.dailyMissions.counts={};
   var tasks=[
-    {id:'words',icon:'layers',title:'Повтори 5 слов',sub:'Закрепи то, что уже выучил',href:'#review',xp:5},
-    {id:'lesson',icon:'book',title:'Продвинься в уроке',sub:'Пройди один небольшой блок',href:'#lessons',xp:5},
-    {id:'voice',icon:'vol',title:'Потренируй произношение',sub:'Произнеси 5 слов вслух',href:'#speak',xp:5}
+    {id:'words',icon:'layers',title:'Повтори 5 слов',sub:'Оцени пять карточек в повторении',href:'#review',xp:5},
+    {id:'lesson',icon:'book',title:'Заверши урок',sub:'Закончи один урок с итоговым тестом',href:'#lessons',xp:5},
+    {id:'voice',icon:'vol',title:'Потренируй произношение',sub:'Попробуй произнести пять слов или фраз',href:'#speak',xp:5}
   ];
   var done=tasks.filter(function(t){return S.dailyMissions.done[t.id];}).length;
   var out='<section class="daily-missions card"><div class="daily-head"><div><div class="eyebrow">ТВОЙ ПЛАН НА СЕГОДНЯ</div><h2>Три маленьких шага</h2><p>Выполняй в своём темпе и собирай бонусный XP.</p></div><div class="daily-count">'+done+'/3</div></div><div class="daily-progress"><i style="width:'+(done/3*100)+'%"></i></div><div class="daily-list">';
-  tasks.forEach(function(t){var is=S.dailyMissions.done[t.id];out+='<div class="daily-task '+(is?'is-done':'')+'"><a href="'+t.href+'" class="daily-task-main"><span class="daily-task-icon">'+ico(t.icon)+'</span><span><b>'+t.title+'</b><small>'+t.sub+'</small></span></a>'+(is?'<span class="daily-check">✓</span>':'<button class="daily-claim" data-act="missionDone" data-v="'+t.id+'">Готово <small>+5 XP</small></button>')+'</div>';});
+  tasks.forEach(function(t){var is=S.dailyMissions.done[t.id],count=S.dailyMissions.counts&&S.dailyMissions.counts[t.id]||0,target=t.id==='lesson'?1:5;out+='<div class="daily-task '+(is?'is-done':'')+'"><a href="'+t.href+'" class="daily-task-main"><span class="daily-task-icon">'+ico(t.icon)+'</span><span><b>'+t.title+'</b><small>'+t.sub+' · '+Math.min(count,target)+'/'+target+'</small></span></a>'+(is?'<span class="daily-check">✓</span>':'<span class="daily-claim">Ещё '+Math.max(0,target-count)+'</span>')+'</div>';});
   out+='</div><div class="daily-foot">'+(done===3?'🔥 Все миссии выполнены. Отличная работа!':'За каждую отметку начисляется 5 XP. Отмечай после выполнения.')+'</div></section>';
   return out;
 }
+
+function recordLearningMistake(type,prompt,wrong,correct,explanation){
+  if(!S.mistakes)S.mistakes=[];
+  var key=String(prompt||'').replace(/<[^>]*>/g,'').slice(0,180);
+  var old=S.mistakes.find(function(x){return x.type===type&&x.prompt===key&&x.correct===String(correct||'');});
+  if(old){old.count=(old.count||1)+1;old.last=new Date().toISOString();old.wrong=String(wrong||'');}
+  else S.mistakes.unshift({type:type,prompt:key,wrong:String(wrong||''),correct:String(correct||''),explanation:String(explanation||''),count:1,first:new Date().toISOString(),last:new Date().toISOString()});
+  S.mistakes.sort(function(a,b){return (b.count||1)-(a.count||1)||String(b.last).localeCompare(String(a.last));});
+  S.mistakes=S.mistakes.slice(0,100);save();
+}
+function analyticsView(){
+  var totalXP=Object.keys(S.xp||{}).reduce(function(n,k){return n+(Number(S.xp[k])||0);},0);
+  var active=Object.keys(S.xp||{}).filter(function(k){return Number(S.xp[k])>0;}).length;
+  var done=LESSONS.filter(function(L){return S.lessons[L.id]&&S.lessons[L.id].done;}).length;
+  var due=dueList().length,all=Object.keys(S.srs||{}).length,errors=S.mistakes||[],aiErrors=aiLoadErrors();
+  var days=[];for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var key=dstr(d);days.push({key:key,xp:Number(S.xp[key])||0,label:d.toLocaleDateString('ru-RU',{weekday:'short'})});}
+  var max=Math.max(10,Math.max.apply(null,days.map(function(x){return x.xp;})));
+  var bars=days.map(function(x){return '<div class="analytics-day"><div class="analytics-bar-wrap"><i style="height:'+Math.max(3,Math.round(x.xp/max*100))+'%"></i></div><b>'+x.xp+'</b><small>'+esc(x.label)+'</small></div>';}).join('');
+  var weak=errors.slice(0,5),examBest=S.exams&&S.exams.length?Math.max.apply(null,S.exams.map(function(x){return x.percent||0;})):null;
+  var rec=weak.length?'Сначала повтори задания, в которых уже ошибался: '+weak[0].prompt:'Начни с интервального повторения и пройди один урок — система начнёт собирать статистику ошибок.';
+  var h='<div class="stack"><section class="card"><div class="eyebrow">ТВОИ РЕЗУЛЬТАТЫ</div><h1 style="font-size:1.55rem;margin:4px 0">Прогресс и аналитика</h1><p class="muted">Динамика, результаты и персональные слабые места.</p><div class="analytics-stats"><div><b>'+totalXP.toLocaleString('ru-RU')+'</b><small>всего XP</small></div><div><b>'+done+'/'+LESSONS.length+'</b><small>уроков</small></div><div><b>'+all+'</b><small>слов в карточках</small></div><div><b>'+streak()+'</b><small>дней серии</small></div></div></section>';
+  h+='<section class="card"><div class="qhead"><b>Активность за 7 дней</b><span class="muted small">XP в день</span></div><div class="analytics-chart">'+bars+'</div><p class="muted small">Активных дней за всё время: '+active+'.</p></section>';
+  h+='<section class="card"><div class="qhead"><b>Словарный запас</b><span class="badge">'+due+' к повторению</span></div><div class="analytics-progress"><i style="width:'+Math.min(100,Math.round(all/Math.max(1,Object.keys(wordIndex()).length)*100))+'%"></i></div><p class="muted small">Добавлено в повторение: '+all+' из '+Object.keys(wordIndex()).length+'. Сегодня пора повторить '+due+' слов.</p><a class="btn ghost full" href="#review">Открыть умные карточки</a></section>';
+  h+='<section class="card"><div class="qhead"><b>Экзамены и ошибки</b><span class="badge">'+(S.exams||[]).length+' попыток</span></div><div class="analytics-stats"><div><b>'+(examBest===null?'—':examBest+'%')+'</b><small>лучший экзамен</small></div><div><b>'+aiErrors.length+'</b><small>исправлений AI</small></div><div><b>'+errors.length+'</b><small>типов ошибок</small></div><div><b>'+((S.practiceStats&&S.practiceStats.adaptive)||0)+'</b><small>адаптивных тренировок</small></div></div><a class="btn ghost full" href="#exam">Пройти комплексный экзамен</a></section>';
+  h+='<section class="card"><div class="qhead"><b>Твой следующий шаг</b><span class="badge">Адаптивно</span></div><p>'+esc(rec)+'</p>';
+  if(weak.length){h+='<div class="analytics-weak">'+weak.map(function(x){return '<div><b>'+esc(x.prompt)+'</b><small>Ошибок: '+(x.count||1)+' · '+esc(x.wrong)+' → '+esc(x.correct)+'</small></div>';}).join('')+'</div><button class="btn full" data-act="adaptivePractice">Тренировать слабые места</button>';}
+  else h+='<a class="btn full" href="#review">Начать повторение</a>';
+  if(aiErrors.length)h+='<button class="btn ghost full" style="margin-top:8px" data-act="analyticsAI">Попросить AI разобрать ошибки</button>';
+  h+='</section><a class="btn ghost full" href="#home">← На главную</a></div>';return h;
+}
+function startAdaptivePractice(){
+  var mistakes=(S.mistakes||[]).filter(function(x){return x.correct&&x.wrong;}).slice(0,10);
+  if(!mistakes.length){toast('Пока нет ошибок из тестов. Пройди урок или экзамен — появятся персональные задания.');return;}
+  var vocab=Object.keys(wordIndex()).map(function(k){return wordIndex()[k].ru;});
+  var items=mistakes.map(function(x){var opts=[x.correct,x.wrong];shuf(vocab).some(function(v){if(v&&opts.indexOf(v)<0){opts.push(v);return opts.length>=4;}return false;});while(opts.length<4)opts.push('—');return {p:'Повторяем слабое место: '+esc(x.prompt),o:shuf(opts),a:x.correct,e:esc(x.explanation||('Правильный вариант: '+x.correct)),weakKey:x.prompt};});
+  var cfg={title:'Тренировка слабых мест',items:items,backHref:'#analytics',backText:'К аналитике',onFinish:function(){S.practiceStats=S.practiceStats||{};S.practiceStats.adaptive=(S.practiceStats.adaptive||0)+1;save();}};
+  cfg.restart=function(){startAdaptivePractice();};startQuiz(cfg);
+}
+
 function achievementData(){
   var lessonDone=LESSONS.filter(function(L){return S.lessons[L.id]&&S.lessons[L.id].done;}).length;
   var totalXP=Object.keys(S.xp||{}).reduce(function(a,k){return a+(Number(S.xp[k])||0);},0);
   var reviewCount=Object.keys(S.srs||{}).length;
   var activeDays=Object.keys(S.xp||{}).filter(function(k){return (Number(S.xp[k])||0)>0;}).length;
   var missions=S.dailyMissions&&S.dailyMissions.done?Object.keys(S.dailyMissions.done).filter(function(k){return S.dailyMissions.done[k];}).length:0;
-  return {lessonDone:lessonDone,totalXP:totalXP,reviewCount:reviewCount,activeDays:activeDays,missions:missions};
+  return {lessonDone:lessonDone,totalXP:totalXP,reviewCount:reviewCount,activeDays:activeDays,missions:missions,examCount:(S.exams||[]).length,adaptive:(S.practiceStats&&S.practiceStats.adaptive)||0,aiErrors:aiLoadErrors().length};
 }
 function achievementsView(){
   var a=achievementData();
@@ -1809,7 +1895,10 @@ function achievementsView(){
     {icon:'🌟',title:'Привычка',desc:'Занимайся в 7 разные даты',v:a.activeDays,max:7,unit:'дней'},
     {icon:'🧠',title:'Память тренируется',desc:'Добавь 10 слов в интервальное повторение',v:a.reviewCount,max:10,unit:'слов'},
     {icon:'💎',title:'Словарный запас',desc:'Добавь 30 слов в интервальное повторение',v:a.reviewCount,max:30,unit:'слов'},
-    {icon:'✅',title:'План выполнен',desc:'Выполни все 3 миссии за день',v:a.missions,max:3,unit:'миссии'}
+    {icon:'✅',title:'План выполнен',desc:'Выполни все 3 миссии за день',v:a.missions,max:3,unit:'миссии'},
+    {icon:'📝',title:'Первый экзамен',desc:'Пройди комплексный экзамен',v:a.examCount,max:1,unit:'экзамен'},
+    {icon:'🧩',title:'Работа над ошибками',desc:'Пройди 5 адаптивных тренировок',v:a.adaptive,max:5,unit:'тренировок'},
+    {icon:'🗣️',title:'Говорю смелее',desc:'Собери 10 исправлений от AI',v:a.aiErrors,max:10,unit:'исправлений'}
   ];
   var unlocked=items.filter(function(x){return x.v>=x.max;}).length;
   var h='<div class="ach-page"><div class="ach-hero"><div><div class="eyebrow">ТВОЙ ПУТЬ В SLOVAQ</div><h1>Достижения 🏅</h1><p>Каждый маленький шаг приближает тебя к свободному словацкому.</p></div><div class="ach-score"><b>'+unlocked+'/'+items.length+'</b><span>открыто</span></div></div>';
@@ -1835,9 +1924,10 @@ function homeView(){
   h+='<div class="metric metric-streak"><span class="metric-icon">'+ico('flame')+'</span><div><small>Серия</small><b>'+streak()+' '+(streak()===1?'день':'дней')+'</b><em>Не прерывай ритм</em></div></div>';
   h+='<div class="metric metric-goal"><span class="metric-icon">'+ico('target')+'</span><div><small>Цель на сегодня</small><b>'+g+' XP</b><em>'+x+' / '+g+' XP</em></div><div class="metric-track"><i style="width:'+pct+'%"></i></div></div></section>';
   h+=dailyMissionView();
-  var ach=achievementData(),achTotal=11,achOpen=[ach.lessonDone>=1,ach.lessonDone>=5,ach.lessonDone>=15,ach.totalXP>=50,ach.totalXP>=250,ach.totalXP>=1000,ach.activeDays>=3,ach.activeDays>=7,ach.reviewCount>=10,ach.reviewCount>=30,ach.missions>=3].filter(Boolean).length;
+  var ach=achievementData(),achTotal=14,achOpen=[ach.lessonDone>=1,ach.lessonDone>=5,ach.lessonDone>=15,ach.totalXP>=50,ach.totalXP>=250,ach.totalXP>=1000,ach.activeDays>=3,ach.activeDays>=7,ach.reviewCount>=10,ach.reviewCount>=30,ach.missions>=3,ach.examCount>=1,ach.adaptive>=5,ach.aiErrors>=10].filter(Boolean).length;
   h+='<a class="home-achievement" href="#achievements"><span class="home-ach-icon">🏅</span><span><b>Твои достижения</b><small>'+achOpen+' из '+achTotal+' открыто · продолжай собирать награды</small></span><span class="home-ach-arrow">'+ico('right')+'</span></a>';
   h+='<a class="map-link" href="#map">'+ico('route')+' Посмотреть карту обучения '+ico('right')+'</a>';
+  h+='<a class="home-achievement" href="#analytics"><span class="home-ach-icon">📊</span><span><b>Моя аналитика</b><small>Результаты, слабые места и персональный план</small></span><span class="home-ach-arrow">'+ico('right')+'</span></a>';
   h+='<div class="home-section-head"><h2>'+ico('book')+' Следующий урок</h2><a href="#lessons">Все уроки '+ico('right')+'</a></div>';
   h+='<a class="card home-next" href="#lesson-'+nl.id+'"><div class="home-next-art t-'+nl.tint+'"><span>'+EMO[nl.id]+'</span></div><div class="home-next-copy"><span class="badge">Урок '+nl.n+' · '+nl.lvl+'</span><h2>'+esc(nl.title)+'</h2><p>'+esc(nl.sub)+'</p><small>'+ico('clock')+' Около 8 минут</small></div><span class="home-next-arrow">'+ico('right')+'</span></a>';
   if(due){h+='<a class="home-review" href="#review"><span class="review-icon">'+ico('repeat')+'</span><span><b>Пора повторить слова</b><small>'+due+' '+(due%10===1&&due%100!==11?'слово':'слов')+' ждут повторения · 3–5 минут</small></span>'+ico('right')+'</a>';}
@@ -2038,12 +2128,13 @@ function dictHTML(){
   return h;
 }
 var Speak=null;
-function speakWords(){var all=[];LESSONS.forEach(function(L){L.vocab.forEach(function(v){if(v.sk&&/^[^\s]{2,}$/.test(v.sk))all.push(v);});});return all;}
+function speakWords(){var all=[];LESSONS.forEach(function(L){L.vocab.forEach(function(v){if(v.sk&&/^[^\s]{2,}$/.test(v.sk))all.push(v);});});return all.concat([{sk:'Dobrý deň, ako sa máte?',ru:'Добрый день, как поживаете?'},{sk:'Volám sa Peter.',ru:'Меня зовут Петер.'},{sk:'Kde je najbližšia zastávka?',ru:'Где ближайшая остановка?'},{sk:'Chcel by som kávu, prosím.',ru:'Я хотел бы кофе, пожалуйста.'},{sk:'Nerozumiem, môžete to zopakovať?',ru:'Я не понимаю, можете повторить?'},{sk:'Koľko to stojí?',ru:'Сколько это стоит?'}]);}
+function speechSimilarity(a,b){a=norm(a).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'');b=norm(b).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'');var m=a.length,n=b.length;if(!m||!n)return 0;var row=[];for(var j=0;j<=n;j++)row[j]=j;for(var i=1;i<=m;i++){var prev=row[0];row[0]=i;for(var k=1;k<=n;k++){var tmp=row[k];row[k]=Math.min(row[k]+1,row[k-1]+1,prev+(a[i-1]===b[k-1]?0:1));prev=tmp;}}return Math.max(0,Math.round((1-row[n]/Math.max(m,n))*100));}
 function examView(){
   var pool=[],seen={};
   LESSONS.forEach(function(L){L.vocab.forEach(function(w){if(w&&w.sk&&w.ru&&!seen[w.sk]){seen[w.sk]=1;pool.push({sk:w.sk,ru:w.ru,n:w.n||''});}});});
-  T.start=function(){return '<section class="exam-intro"><div class="exam-mark">🏆</div><div class="eyebrow">ПРОВЕРКА ЗНАНИЙ · A0—B1</div><h2 style="margin:5px 0">Экзамен по всему словарю</h2><p>10 случайных вопросов из пройденных и следующих уроков. Переводи в обе стороны и набирай XP.</p><div class="exam-pills"><span>'+pool.length+' слов в базе</span><span>10 вопросов</span><span>4 варианта ответа</span></div><button class="btn" data-act="examStart">Начать экзамен</button></section><p class="muted small" style="text-align:center;margin-top:12px">За каждый правильный ответ — 10 XP. Результат покажет, что стоит повторить.</p>';};
-  return '<h1 style="font-size:1.6rem;margin-bottom:6px">Экзамен по словам</h1><p class="muted">Проверь, насколько хорошо запомнил словацкую лексику всего курса.</p><div id="stage" style="margin-top:14px">'+stageHTML()+'</div>';
+  T.start=function(){return '<section class="exam-intro"><div class="exam-mark">🏆</div><div class="eyebrow">ПРОВЕРКА ЗНАНИЙ · A0—B1</div><h2 style="margin:5px 0">Комплексный экзамен A0–B1</h2><p>Лексика, грамматика, понимание текста и аудирование. Вопросы берутся из материалов курса.</p><div class="exam-pills"><span>'+pool.length+' слов в базе</span><span>20 заданий</span><span>5 навыков</span></div><button class="btn" data-act="examStart">Начать экзамен</button></section><p class="muted small" style="text-align:center;margin-top:12px">За каждый правильный ответ — 10 XP. Результат покажет, что стоит повторить.</p>';};
+  return '<h1 style="font-size:1.6rem;margin-bottom:6px">Комплексный экзамен A0–B1</h1><p class="muted">Лексика, грамматика, чтение и аудирование в одной проверке.</p><div id="stage" style="margin-top:14px">'+stageHTML()+'</div>';
 }
 function speakView(){
   if(!Speak){var pool=speakWords();Speak={items:shuf(pool).slice(0,8),i:0,correct:0,result:null,heard:'',supported:!!(window.SpeechRecognition||window.webkitSpeechRecognition),busy:false};}
@@ -2053,7 +2144,7 @@ function speakView(){
 function speakHTML(){
   var n=Speak.items.length;if(Speak.i>=n)return '<div class="card result"><div class="eyebrow">Тренировка завершена</div><div class="big">'+Speak.correct+' / '+n+'</div><p class="muted">Совпадений распознавания. Отличная практика!</p><div class="acts"><button class="btn" data-act="speakAgain">Ещё раз</button><a class="btn ghost" href="#home">На главную</a></div></div>';
   var w=Speak.items[Speak.i],h='<div class="qhead"><div class="bar"><i style="width:'+Math.round(Speak.i/n*100)+'%"></i></div><span>'+(Speak.i+1)+'/'+n+'</span></div>';
-  h+='<section class="speak-card"><div class="eyebrow">Произнеси по-словацки</div><div class="speak-word">'+esc(w.sk)+'</div><div class="speak-translation">'+esc(w.ru)+'</div><div class="speak-controls">'+sayBtn(w.sk)+'<button class="speak-mic" data-act="speakStart" aria-label="Начать запись" '+(Speak.busy?'disabled':'')+'>'+ico('vol')+'</button></div><p class="speak-note">Нажми на микрофон и произнеси слово. Старайся сохранить словацкие долгие гласные и диакритические знаки.</p>'+(Speak.result!==null?'<div class="speak-feedback '+(Speak.result?'good':'bad')+'"><b>'+(Speak.result?'Похоже, получилось!':'Распознано не совсем точно')+'</b><div>Браузер услышал: <b>'+esc(Speak.heard||'—')+'</b></div><div class="speak-controls" style="margin-top:10px"><button class="btn" data-act="speakNext">Следующее слово</button><button class="btn ghost" data-act="speakStart">Повторить</button></div></div>':'');
+  h+='<section class="speak-card"><div class="eyebrow">Произнеси по-словацки</div><div class="speak-word">'+esc(w.sk)+'</div><div class="speak-translation">'+esc(w.ru)+'</div><div class="speak-controls">'+sayBtn(w.sk)+'<button class="speak-mic" data-act="speakStart" aria-label="Начать запись" '+(Speak.busy?'disabled':'')+'>'+ico('vol')+'</button></div><p class="speak-note">Нажми на микрофон и произнеси слово. Старайся сохранить словацкие долгие гласные и диакритические знаки.</p>'+(Speak.result!==null?'<div class="speak-feedback '+(Speak.result?'good':'bad')+'"><b>'+(Speak.result?'Похоже, получилось!':'Распознано не совсем точно')+'</b><div>Браузер услышал: <b>'+esc(Speak.heard||'—')+'</b></div><div>Текстовое совпадение: <b>'+Number(Speak.match||0)+'%</b></div><small class="muted">Это сравнение распознанного текста, а не точная оценка акцента.</small><div class="speak-controls" style="margin-top:10px"><button class="btn" data-act="speakNext">Следующее слово</button><button class="btn ghost" data-act="speakStart">Повторить</button></div></div>':'');
   if(!Speak.supported)h+='<div class="speak-feedback bad">В этом браузере нет распознавания речи. Можно прослушивать слово и тренироваться самостоятельно; для автоматической проверки открой сайт в Chrome или Edge.</div>';
   return h+'</section><p class="muted small" style="text-align:center;margin-top:10px">Верных распознаваний: '+Speak.correct+' · Слова берутся из словаря Slovaq</p>';
 }
@@ -2080,18 +2171,72 @@ var TALK_SCENARIOS={
 function talkNorm(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
 
 /* ---------- свободный AI-собеседник ---------- */
-var AITalk={messages:[],busy:false,recognition:null};
+var AI_CHAT_KEY='slovaq_ai_chat_history_v1';
+function aiLoadChat(){try{var a=JSON.parse(localStorage.getItem(AI_CHAT_KEY)||'[]');return Array.isArray(a)?a.slice(-30):[];}catch(e){return [];}}
+var AITalk={messages:aiLoadChat(),busy:false,recognition:null};
+function aiSaveChat(){try{localStorage.setItem(AI_CHAT_KEY,JSON.stringify(AITalk.messages.slice(-30)));}catch(e){}}
 function aiEndpoint(){try{return localStorage.getItem('slovaq_ai_endpoint')||'';}catch(e){return '';}}
+
+var AI_ERROR_KEY='slovaq_ai_error_journal_v1';
+function aiLoadErrors(){
+ try{var a=JSON.parse(localStorage.getItem(AI_ERROR_KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}
+}
+function aiSaveErrors(items){
+ try{localStorage.setItem(AI_ERROR_KEY,JSON.stringify(items.slice(0,100)));}catch(e){}
+}
+function aiCleanPhrase(x){
+ return String(x||'').replace(/\*\*/g,'').replace(/^\s+|\s+$/g,'').replace(/[.!?]+$/,'');
+}
+function aiCaptureErrors(reply){
+ var lines=String(reply||'').split(/\r?\n/),found=[];
+ for(var i=0;i<lines.length;i++){
+  var wrong=lines[i].match(/❌\s*(?:Твоя фраза|Твоя версия|Ошибка)\s*:\s*(.+)/i);
+  if(!wrong)continue;
+  var correct=null;
+  for(var j=i+1;j<Math.min(lines.length,i+5);j++){
+   var m=lines[j].match(/✅\s*(?:Правильно|Верный вариант|Исправление)\s*:\s*(.+)/i);
+   if(m){correct=m[1];break;}
+  }
+  if(correct){
+   var w=aiCleanPhrase(wrong[1]),c=aiCleanPhrase(correct);
+   if(w&&c&&w.toLowerCase()!==c.toLowerCase())found.push({wrong:w,correct:c});
+  }
+ }
+ if(!found.length)return;
+ var items=aiLoadErrors(),now=new Date().toISOString();
+ found.forEach(function(f){
+  var old=items.find(function(x){return x.wrong.toLowerCase()===f.wrong.toLowerCase()&&x.correct.toLowerCase()===f.correct.toLowerCase();});
+  if(old){old.count=(old.count||1)+1;old.last=now;}
+  else items.unshift({wrong:f.wrong,correct:f.correct,count:1,first:now,last:now});
+ });
+ items.sort(function(a,b){return (b.count||1)-(a.count||1)||String(b.last).localeCompare(String(a.last));});
+ aiSaveErrors(items);
+}
+function aiErrorsPanel(){
+ var items=aiLoadErrors(),total=items.reduce(function(n,x){return n+(x.count||1);},0);
+ var repeated=items.filter(function(x){return (x.count||1)>1;}).length;
+ var html='<section class="ai-error-panel"><div class="ai-error-head"><b>📚 Мои ошибки</b><span class="badge">'+items.length+' фраз</span></div><div class="muted small">Зафиксировано исправлений: '+total+' · Повторяющихся ошибок: '+repeated+'</div>';
+ if(!items.length)html+='<div class="ai-error-empty">Пока ошибок нет. Когда преподаватель исправит твою фразу в формате ❌ / ✅, она появится здесь автоматически.</div>';
+ else{
+  html+='<div class="ai-error-list">'+items.slice(0,8).map(function(x){
+   var date=x.last?new Date(x.last).toLocaleDateString('ru-RU'):'';
+   return '<div class="ai-error-item"><div class="wrong">❌ '+esc(x.wrong)+'</div><div class="right">✅ '+esc(x.correct)+'</div><div class="ai-error-meta">Повторов: '+(x.count||1)+(date?' · Последний раз: '+date:'')+'</div></div>';
+  }).join('')+'</div>';
+  if(items.length>8)html+='<div class="ai-error-meta">Показаны последние 8 уникальных исправлений.</div>';
+ }
+ html+='<div class="ai-learning-tools" style="margin-top:10px"><button class="btn ghost" data-act="aiErrorsPractice">Тренировать ошибки</button><button class="btn ghost" data-act="aiErrorsClear">Очистить журнал</button></div></section>';
+ return html;
+}
 function aiChatView(){
  var ep=aiEndpoint();
  var msgs=AITalk.messages.length?AITalk.messages.map(function(m){return '<div class="ai-msg '+(m.role==='user'?'user':'bot')+'"><small>'+(m.role==='user'?'Ты':'Slovaq AI')+'</small>'+esc(m.content)+'</div>';}).join(''):'<div class="ai-msg bot"><small>Slovaq AI · твой преподаватель</small>Ahoj! Som tvoj slovenský konverzačný partner. 😊\n\nПривет! Давай общаться на словацком. Я буду отвечать, мягко исправлять ошибки и объяснять по-русски.\n\nЧтобы включить настоящие ответы AI, укажи адрес своего защищённого AI-сервера ниже. Без него чат покажет демонстрационный режим.</div>';
- return '<div class="stack"><section class="card"><div class="ai-top"><div class="ai-avatar">✦</div><div><div class="eyebrow">SLOVAQ · AI CONVERSATION</div><h1 style="font-size:1.45rem;margin:2px 0">Свободный разговор</h1><div class="muted small">Словацкий с объяснениями на русском · '+esc(S.level)+'</div></div></div><p class="muted">Пиши естественно, задавай вопросы, проси объяснить грамматику или разыграть любую ситуацию.</p></section><section class="card ai-chat"><div class="qhead"><b>Диалог</b><span class="badge">'+(ep?'Адрес AI настроен':'Нужна настройка AI')+'</span></div><div class="ai-messages" id="aiMessages">'+msgs+'</div><form data-act="aiSend" class="ai-compose"><textarea id="aiInput" placeholder="Напиши что-нибудь по-словацки…" rows="2" aria-label="Сообщение"></textarea><button class="btn" type="submit" '+(AITalk.busy?'disabled':'')+'>Отправить</button></form><div class="ai-tools"><button class="btn ghost" data-act="aiMic">🎙️ Голосовой ввод</button><button class="btn ghost" data-act="aiListen">🔊 Озвучить последний ответ</button><button class="btn ghost" data-act="aiClear">Очистить диалог</button></div><div class="ai-status" id="aiStatus">'+(AITalk.busy?'AI отвечает…':(ep?'Готов к разговору':'Демо-режим: для настоящего AI подключи сервер ниже'))+'</div></section><details class="card" '+(!ep?'open':'')+'><summary><b>Подключение настоящего AI</b></summary><div class="ai-config" style="margin-top:12px"><p class="muted small">Вставь URL своего backend/proxy, который принимает POST JSON с полями <code>messages</code>, <code>language</code>, <code>level</code> и возвращает JSON с полем <code>reply</code>. Секретный API-ключ должен храниться на сервере, не в этом HTML.</p><input id="aiEndpoint" type="url" value="'+esc(ep)+'" placeholder="https://твой-сервер.example/api/chat"><div class="acts"><button class="btn" data-act="aiSaveEndpoint">Сохранить адрес</button><button class="btn ghost" data-act="aiForgetEndpoint">Отключить</button></div><div class="ai-status">Формат ответа сервера: { "reply": "..." }. Также поддерживается OpenAI-совместимый choices[0].message.content.</div></div></details><a class="btn ghost full" href="#talk">← Вернуться к сценариям</a></div>';
+ return '<div class="stack"><section class="card"><div class="ai-top"><div class="ai-avatar">✦</div><div><div class="eyebrow">SLOVAQ · AI CONVERSATION</div><h1 style="font-size:1.45rem;margin:2px 0">Свободный разговор</h1><div class="muted small">Словацкий с объяснениями на русском · '+esc(S.level)+'</div></div></div><p class="muted">Пиши естественно, задавай вопросы, проси объяснить грамматику или разыграть любую ситуацию.</p></section><section class="card ai-chat"><div class="qhead"><b>Диалог</b><span class="badge">'+(ep?'Адрес AI настроен':'Нужна настройка AI')+'</span></div><div class="ai-messages" id="aiMessages">'+msgs+'</div><form data-act="aiSend" class="ai-compose"><textarea id="aiInput" placeholder="Напиши что-нибудь по-словацки…" rows="2" aria-label="Сообщение"></textarea><button class="btn" type="submit" '+(AITalk.busy?'disabled':'')+'>Отправить</button></form><div class="ai-tools"><button class="btn ghost" data-act="aiMic">🎙️ Голосовой ввод</button><button class="btn ghost" data-act="aiListen">🔊 Озвучить последний ответ</button><button class="btn ghost" data-act="aiClear">Очистить диалог</button></div><div class="ai-learning-tools"><button class="btn ghost" data-act="aiQuick" data-v="Объясни подробнее">💡 Объясни подробнее</button><button class="btn ghost" data-act="aiQuick" data-v="Упражнение">✍️ Дай упражнение</button><button class="btn ghost" data-act="aiQuick" data-v="Диалог">💬 Начать диалог</button><button class="btn ghost" data-act="aiQuick" data-v="Мои ошибки">📚 Разобрать мои ошибки</button></div><div class="ai-scenarios"><b>🎭 Ситуации из жизни</b><div class="ai-learning-tools"><button class="btn ghost" data-act="aiScenario" data-v="cafe">☕ Кафе</button><button class="btn ghost" data-act="aiScenario" data-v="doctor">🏥 У врача</button><button class="btn ghost" data-act="aiScenario" data-v="work">💼 Работа</button><button class="btn ghost" data-act="aiScenario" data-v="rent">🏠 Аренда жилья</button><button class="btn ghost" data-act="aiScenario" data-v="transport">🚌 Транспорт</button><button class="btn ghost" data-act="aiScenario" data-v="neighbors">🤝 Соседи</button></div></div>'+aiErrorsPanel()+'<div class="ai-status" id="aiStatus">'+(AITalk.busy?'AI отвечает…':(ep?'Готов к разговору':'Демо-режим: для настоящего AI подключи сервер ниже'))+'</div></section><details class="card" '+(!ep?'open':'')+'><summary><b>Подключение настоящего AI</b></summary><div class="ai-config" style="margin-top:12px"><p class="muted small">Вставь URL своего backend/proxy, который принимает POST JSON с полями <code>messages</code>, <code>language</code>, <code>level</code> и возвращает JSON с полем <code>reply</code>. Секретный API-ключ должен храниться на сервере, не в этом HTML.</p><input id="aiEndpoint" type="url" value="'+esc(ep)+'" placeholder="https://твой-сервер.example/api/chat"><div class="acts"><button class="btn" data-act="aiSaveEndpoint">Сохранить адрес</button><button class="btn ghost" data-act="aiForgetEndpoint">Отключить</button></div><div class="ai-status">Формат ответа сервера: { "reply": "..." }. Также поддерживается OpenAI-совместимый choices[0].message.content.</div></div></details><a class="btn ghost full" href="#talk">← Вернуться к сценариям</a></div>';
 }
-function aiAppend(role,content){AITalk.messages.push({role:role,content:content});if(AITalk.messages.length>30)AITalk.messages=AITalk.messages.slice(-30);}
+function aiAppend(role,content){AITalk.messages.push({role:role,content:content});if(AITalk.messages.length>30)AITalk.messages=AITalk.messages.slice(-30);aiSaveChat();}
 function aiRender(){var el=document.getElementById('aiMessages');if(!el)return;el.innerHTML=AITalk.messages.map(function(m){return '<div class="ai-msg '+(m.role==='user'?'user':'bot')+'"><small>'+(m.role==='user'?'Ты':'Slovaq AI')+'</small>'+esc(m.content)+'</div>';}).join('');el.scrollTop=el.scrollHeight;}
 async function aiSendMessage(raw){var text=String(raw||'').trim();if(!text||AITalk.busy)return;aiAppend('user',text);var input=document.getElementById('aiInput');if(input)input.value='';aiRender();var endpoint=aiEndpoint();if(!endpoint){aiAppend('assistant','Сейчас включён демонстрационный режим: настоящий AI ещё не подключён.\n\nЯ могу помочь подготовить ответ для тренировки: попробуй написать «Dobrý deň, ako sa máš?» (Здравствуйте, как дела?). Чтобы я мог свободно отвечать на любые сообщения, подключи защищённый AI-сервер в настройках ниже.');aiRender();return;}
  AITalk.busy=true;var st=document.getElementById('aiStatus');if(st)st.textContent='AI отвечает…';var prompt='Ты — дружелюбный преподаватель словацкого языка для русскоговорящего ученика. Общайся естественно. По умолчанию отвечай сначала по-словацки, затем кратко объясняй по-русски. Исправляй ошибки бережно: покажи правильный вариант и коротко объясни причину. Подстраивай сложность под уровень '+S.level+'. Не выдумывай, если не уверен.';
- try{var resp=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'system',content:prompt}].concat(AITalk.messages.map(function(m){return {role:m.role==='assistant'?'assistant':m.role,content:m.content};})),language:'sk',level:S.level})});if(!resp.ok)throw new Error('HTTP '+resp.status);var data=await resp.json();var reply=data.reply||data.message||(data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||data.output_text;if(!reply)throw new Error('Сервер вернул неизвестный формат. Ожидается поле reply.');aiAppend('assistant',String(reply));}catch(err){aiAppend('assistant','Не удалось получить ответ от AI-сервера: '+err.message+'. Проверь адрес, доступность сервера и CORS.');}finally{AITalk.busy=false;aiRender();var status=document.getElementById('aiStatus');if(status)status.textContent='Готов продолжать разговор';var send=document.querySelector('[data-act="aiSend"] button');if(send)send.disabled=false;}}
+ try{var resp=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'system',content:prompt}].concat(AITalk.messages.map(function(m){return {role:m.role==='assistant'?'assistant':m.role,content:m.content};})),language:'sk',level:S.level})});if(!resp.ok)throw new Error('HTTP '+resp.status);var data=await resp.json();var reply=data.reply||data.message||(data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||data.output_text;if(!reply)throw new Error('Сервер вернул неизвестный формат. Ожидается поле reply.');aiAppend('assistant',String(reply));aiCaptureErrors(String(reply));}catch(err){aiAppend('assistant','Не удалось получить ответ от AI-сервера: '+err.message+'. Проверь адрес, доступность сервера и CORS.');}finally{AITalk.busy=false;aiRender();var status=document.getElementById('aiStatus');if(status)status.textContent='Готов продолжать разговор';var send=document.querySelector('[data-act="aiSend"] button');if(send)send.disabled=false;}}
 
 function talkView(){T.start=talkHTML;return '<h1 style="font-size:1.6rem;margin-bottom:6px">Разговорная практика</h1><p class="muted">Тренируй готовые жизненные ситуации или переходи в свободный чат.</p><a class="btn full" href="#ai-talk" style="margin:12px 0">✦ Открыть AI-собеседника</a><div id="stage" style="margin-top:14px">'+talkHTML()+'</div>'; }
 function talkHTML(){
@@ -2138,6 +2283,7 @@ function settingsView(){
   var h='<h1 style="font-size:1.6rem;margin-bottom:6px">Настройки и прогресс</h1><p class="muted">Управляйте данными обучения и сохраняйте резервную копию.</p>';
   h+='<div class="settings-grid"><div class="settings-stat"><b>'+done+'</b><span>пройдено уроков</span></div><div class="settings-stat"><b>'+Object.keys(S.xp).reduce(function(a,k){return a+(Number(S.xp[k])||0);},0)+'</b><span>всего XP</span></div><div class="settings-stat"><b>'+knownCount+'</b><span>знакомых ложных друзей</span></div><div class="settings-stat"><b>'+srsCount+'</b><span>слов в повторении</span></div></div>';
   h+='<section class="card"><h2>Резервная копия</h2><p class="muted">Экспортируйте прогресс перед очисткой браузера или переносом на другое устройство. Файл содержит только локальные данные Slovaq.</p><div class="backup-actions"><button class="btn" data-act="export">Скачать резервную копию</button><button class="btn ghost" data-act="importtrigger">Импортировать копию</button></div><input id="backupfile" type="file" accept="application/json,.json" hidden></section>';
+  h+='<section class="card" style="margin-top:12px"><h2>Аналитика</h2><p class="muted">Динамика XP, результаты экзаменов и персональные слабые места.</p><a class="btn ghost full" href="#analytics">Открыть аналитику</a></section>';
   h+='<section class="card" style="margin-top:12px"><h2>Обучение</h2><p class="muted">Текущий уровень: <b>'+esc(S.level)+'</b> · ежедневная цель: <b>'+S.goal+' XP</b> · серия: <b>'+streak()+' дн.</b></p><div class="backup-actions"><a class="btn ghost" href="#lessons">Перейти к урокам</a><a class="btn ghost" href="#practice">Открыть практику</a></div></section>';
   h+='<section class="card" style="margin-top:12px"><h2>Сброс прогресса</h2><p class="muted">Удалит локальные результаты, XP, серию и интервальное повторение. Сначала скачайте резервную копию.</p><button class="btn danger" data-act="reset">Сбросить прогресс</button>'+(T.reset?'<p class="muted" role="alert">Нажмите ещё раз, чтобы подтвердить полный сброс.</p>':'')+'</section>';
   return h;
@@ -2262,6 +2408,7 @@ function render(){
   var v;
   if(h==='map'){v=learningMapView();}
   else if(h==='achievements'){v=achievementsView();}
+  else if(h==='analytics'){v=analyticsView();}
   else if(h==='lessons'){v=lessonsView();}
   else if(/^lesson-\d+$/.test(h)){v=lessonView(parseInt(h.split('-')[1],10));}
   else if(h==='friends'){v=friendsView();}
@@ -2287,7 +2434,39 @@ var ACT={
   aiSend:function(el){var input=document.getElementById('aiInput');aiSendMessage(input?input.value:'');},
   aiSaveEndpoint:function(){var input=document.getElementById('aiEndpoint'),v=input?input.value.trim():'';if(!v){toast('Вставь адрес AI-сервера.');return;}try{new URL(v);localStorage.setItem('slovaq_ai_endpoint',v);toast('Адрес AI-сервера сохранён.');render();}catch(e){toast('Проверь URL сервера.');}},
   aiForgetEndpoint:function(){try{localStorage.removeItem('slovaq_ai_endpoint');}catch(e){}toast('AI-сервер отключён.');render();},
-  aiClear:function(){AITalk.messages=[];render();},
+  aiClear:function(){AITalk.messages=[];aiSaveChat();render();},
+  aiScenario:function(el){
+    var map={
+      cafe:'Ты официант в словацком кафе. Разыграй реалистичный диалог: говори по одной реплике, я отвечаю по-словацки. Уровень '+S.level+'. После каждого моего ответа мягко исправляй ошибки по-русски.',
+      doctor:'Ты администратор и врач в словацкой клинике. Помоги объяснить симптомы и понять вопросы. Диалог по одной реплике, уровень '+S.level+', исправляй ошибки по-русски.',
+      work:'Ты мой словацкий коллега. Разыграй знакомство, обсуждение задач и вежливые просьбы. По одной реплике, адаптируйся к '+S.level+'.',
+      rent:'Ты арендодатель в Словакии. Разыграй просмотр квартиры: аренда, депозит, коммунальные услуги и договор. Объясняй новые слова по-русски.',
+      transport:'Ты сотрудник транспортной службы в Словакии. Разыграй покупку билета, поиск платформы и уточнение маршрута. Уровень '+S.level+'.',
+      neighbors:'Ты мой словацкий сосед. Разыграй знакомство и бытовое общение. Говори естественно, по одной реплике, исправляй мои ошибки по-русски.'
+    };
+    aiSendMessage(map[el.dataset.v]||map.cafe);
+  },
+  aiQuick:function(el){
+    var command=el.dataset.v||'';
+    if(command==='Мои ошибки'){
+      var items=aiLoadErrors();
+      if(items.length){
+        var summary=items.slice(0,25).map(function(x,i){return (i+1)+'. Ошибка: '+x.wrong+' → правильно: '+x.correct+' (повторялась '+(x.count||1)+' раз)';}).join('\n');
+        command='Мои ошибки. Проанализируй мой журнал исправлений и найди повторяющиеся закономерности. Вот сохранённые ошибки:\n'+summary+'\nСоставь короткое персональное упражнение по ним.';
+      }else command='Мои ошибки. Пока журнал пуст. Предложи небольшое диагностическое упражнение, чтобы выявить мои типичные ошибки.';
+    }
+    aiSendMessage(command);
+  },
+  aiErrorsPractice:function(){
+    var items=aiLoadErrors();
+    if(!items.length){toast('Журнал пока пуст.');return;}
+    var summary=items.slice(0,20).map(function(x){return x.wrong+' → '+x.correct;}).join('\n');
+    aiSendMessage('Составь упражнение по моим сохранённым ошибкам. Используй эти пары:\n'+summary+'\nДавай задания по одному, проверяй мои ответы.');
+  },
+  aiErrorsClear:function(){
+    if(!confirm('Очистить весь журнал ошибок? Это действие нельзя отменить.'))return;
+    aiSaveErrors([]);render();toast('Журнал ошибок очищен.');
+  },
   aiListen:function(){var last=AITalk.messages.slice().reverse().find(function(m){return m.role==='assistant';});if(last)say(last.content);else toast('Пока нет ответа для озвучки.');},
   aiMic:function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Голосовой ввод не поддерживается этим браузером.');return;}try{var r=new SR();r.lang='sk-SK';r.interimResults=false;r.maxAlternatives=1;r.onresult=function(e){var v=e.results[0][0].transcript;var input=document.getElementById('aiInput');if(input){input.value=v;input.focus();}};r.onerror=function(){toast('Не удалось распознать речь. Проверь разрешение микрофона.');};r.start();}catch(e){toast('Не удалось включить микрофон.');}},
   talkStart:function(el){Talk={key:el.dataset.v,i:0,score:0,feedback:null,hint:false};T.start=talkHTML;render();},
@@ -2317,7 +2496,7 @@ var ACT={
     var cfg={title:'Тест: '+L.title,items:shuf(testItems(L)),backHref:'#lessons',backText:'К урокам',
       onFinish:function(q){
         var prev=S.lessons[id],first=!(prev&&prev.done);
-        S.lessons[id]={done:true,best:Math.max(prev?prev.best:0,q.score),total:cfg.items.length};
+        S.lessons[id]={done:true,best:Math.max(prev?prev.best:0,q.score),total:cfg.items.length};missionProgress('lesson',1);
         if(first){addXP(20);q.xp+=20;}
         srsAdd(L);save();
       }};
@@ -2325,16 +2504,35 @@ var ACT={
     startQuiz(cfg);
   },
   examStart:function(){
-    var pool=[],seen={};
-    LESSONS.forEach(function(L){L.vocab.forEach(function(w){if(w&&w.sk&&w.ru&&!seen[w.sk]){seen[w.sk]=1;pool.push(w);}});});
-    var chosen=shuf(pool).slice(0,Math.min(10,pool.length));
-    var items=chosen.map(function(w,i){
+    var pool=[],seen={},grammar=[];
+    LESSONS.forEach(function(L){L.vocab.forEach(function(w){if(w&&w.sk&&w.ru&&!seen[w.sk]){seen[w.sk]=1;pool.push(w);}});(L.test||[]).forEach(function(q){if(q&&q.o&&q.a)grammar.push(q);});});
+    var items=[];
+    shuf(pool).slice(0,5).forEach(function(w,i){
       var reverse=i%2===1,correct=reverse?w.sk:w.ru,key=reverse?'sk':'ru';
       var distractors=shuf(pool.filter(function(x){return x.sk!==w.sk&&x[key]!==correct;}).map(function(x){return x[key];}));
       var opts=[correct].concat(distractors.slice(0,3));
-      return reverse?{p:'Как по-словацки «'+esc(w.ru)+'»?',o:opts,a:correct,e:'<i>'+esc(w.sk)+'</i> — '+esc(w.ru)+'.'+(w.n?' '+esc(w.n):''),say:w.sk}:{p:'Что значит <b class="wd">'+esc(w.sk)+'</b>?',hear:w.sk,o:opts,a:correct,e:'<i>'+esc(w.sk)+'</i> — '+esc(w.ru)+'.'+(w.n?' '+esc(w.n):'')};
+      items.push(reverse?{p:'ЛЕКСИКА · Как по-словацки «'+esc(w.ru)+'»?',o:opts,a:correct,e:'<i>'+esc(w.sk)+'</i> — '+esc(w.ru)+'.'+(w.n?' '+w.n:''),say:w.sk}:{p:'ЛЕКСИКА · Что значит <b class=\"wd\">'+esc(w.sk)+'</b>?',hear:w.sk,o:opts,a:correct,e:'<i>'+esc(w.sk)+'</i> — '+esc(w.ru)+'.'+(w.n?' '+w.n:'')});
     });
-    var cfg={title:'Экзамен по всему словарю',items:items,backHref:'#home',backText:'На главную'};cfg.restart=function(){ACT.examStart();};startQuiz(cfg);
+    shuf(grammar).slice(0,9).forEach(function(q){var c={};Object.keys(q).forEach(function(k){c[k]=q[k];});c.p='ГРАММАТИКА · '+String(q.p||'');items.push(c);});
+    items=items.concat([
+      {p:'ЧТЕНИЕ · „Peter býva v Bratislave. Každé ráno ide autobusom do práce.“ Где живёт Петер?',o:['В Братиславе','В Кошице','В Праге','В Попраде'],a:'В Братиславе',e:'Býva v Bratislave — живёт в Братиславе.'},
+      {p:'ЧТЕНИЕ · „V sobotu idem do obchodu kúpiť chlieb a mlieko.“ Что человек собирается купить?',o:['Хлеб и молоко','Кофе и чай','Книгу и ручку','Билет и карту'],a:'Хлеб и молоко',e:'Chlieb — хлеб, mlieko — молоко.'},
+      {p:'АУДИРОВАНИЕ · Прослушай фразу и выбери перевод.',hear:'Kde je najbližšia zastávka?',o:['Где ближайшая остановка?','Сколько это стоит?','Который час?','Где находится вокзал?'],a:'Где ближайшая остановка?',e:'Kde je…? — Где находится…; najbližšia zastávka — ближайшая остановка.'},
+      {p:'АУДИРОВАНИЕ · Прослушай фразу и выбери смысл.',hear:'Môžete mi, prosím, pomôcť?',o:['Вы можете мне помочь?','Я не понимаю','Мне нужен билет','Я ищу магазин'],a:'Вы можете мне помочь?',e:'Môžete mi pomôcť? — Вы можете мне помочь?'},
+      {type:'text',p:'ПИСЬМО · Напиши по-словацки: «Я студент».',a:'Ja som študent.',e:'В словацком нужен глагол byť: Ja som študent.'},
+      {type:'text',p:'ПИСЬМО · Напиши по-словацки: «Я хочу говорить по-словацки».',a:'Chcem hovoriť po slovensky.',e:'Chcem hovoriť po slovensky — Я хочу говорить по-словацки.'}
+    ]);
+    var cfg={title:'Комплексный экзамен A0–B1',items:shuf(items).slice(0,20),backHref:'#analytics',backText:'К аналитике',onFinish:function(q){
+      var percent=Math.round(q.score/Math.max(1,q.items.length)*100);S.exams=S.exams||[];
+      S.exams.unshift({date:new Date().toISOString(),score:q.score,total:q.items.length,percent:percent,level:S.level});S.exams=S.exams.slice(0,30);addXP(20);save();
+    }};
+    cfg.restart=function(){ACT.examStart();};startQuiz(cfg);
+  },
+  adaptivePractice:function(){startAdaptivePractice();},
+  analyticsAI:function(){
+    var errs=aiLoadErrors(),mist=(S.mistakes||[]).slice(0,12);
+    var summary=errs.map(function(x){return x.wrong+' → '+x.correct;}).concat(mist.map(function(x){return x.prompt+': '+x.wrong+' → '+x.correct;})).join('\n');
+    location.hash='#ai-talk';setTimeout(function(){aiSendMessage('Проанализируй мои ошибки и составь персональный план на 10 минут. Ищи повторяющиеся темы, объясни их по-русски и затем дай задания по одному.\n'+summary);},80);
   },
   fmode:function(el){Q=null;F=null;T.fmode=el.dataset.v;render();},
   flip:function(){F.flip=true;drawStage();},
@@ -2370,16 +2568,16 @@ var ACT={
   speakStart:function(){
     if(!Speak||!Speak.supported){toast('Распознавание речи недоступно в этом браузере.');return;}
     var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=new SR();rec.lang='sk-SK';rec.interimResults=false;rec.maxAlternatives=3;Speak.busy=true;Speak.result=null;Speak.heard='';drawStage();
-    rec.onresult=function(ev){var heard=ev.results[0][0].transcript||'',target=Speak.items[Speak.i].sk;Speak.heard=heard;var clean=function(x){return norm(x).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9 ]/g,'');};var a=clean(heard),b=clean(target);Speak.result=(a===b||a.includes(b)||b.includes(a));if(Speak.result){Speak.correct++;addXP(5);}Speak.busy=false;drawStage();};
-    rec.onerror=function(){Speak.busy=false;Speak.result=false;Speak.heard='Не удалось распознать речь';drawStage();};rec.onend=function(){Speak.busy=false;};try{rec.start();}catch(err){Speak.busy=false;toast('Не удалось запустить микрофон. Проверь разрешение браузера.');drawStage();}
+    rec.onresult=function(ev){var heard=ev.results[0][0].transcript||'',target=Speak.items[Speak.i].sk;Speak.heard=heard;var similarity=speechSimilarity(heard,target);Speak.match=similarity;Speak.result=similarity>=72;if(Speak.result){Speak.correct++;addXP(5);}else{recordLearningMistake('pronunciation','Произношение: '+target,heard,target,'Распознавание сравнивает текст, а не измеряет фонетику. Повтори медленнее и проверь долгие гласные и мягкие согласные.');}Speak.busy=false;drawStage();};
+    rec.onerror=function(){missionProgress('voice',1);Speak.busy=false;Speak.result=false;Speak.heard='Не удалось распознать речь';drawStage();};rec.onend=function(){Speak.busy=false;};try{rec.start();}catch(err){Speak.busy=false;toast('Не удалось запустить микрофон. Проверь разрешение браузера.');drawStage();}
   },
   speakNext:function(){if(Speak){Speak.i++;Speak.result=null;Speak.heard='';drawStage();}},
   speakAgain:function(){Speak=null;Speak={items:shuf(speakWords()).slice(0,8),i:0,correct:0,result:null,heard:'',supported:!!(window.SpeechRecognition||window.webkitSpeechRecognition),busy:false};drawStage();},
   srsadd:function(){var id=parseInt(curRoute.split('-')[1],10),L=lessonById(id);var c=srsAdd(L);toast(c?'Добавлено слов в повторение: '+c+'.':'Эти слова уже в повторении.');},
   rflip:function(){R.flip=true;drawStage();},
-  rgood:function(){var k=R.deck[R.i];srsRate(k,'good');R.ok++;addXP(2);R.i++;R.flip=false;save();drawStage();},
-  rhard:function(){var k=R.deck[R.i];srsRate(k,'hard');R.hard=(R.hard||0)+1;addXP(1);R.i++;R.flip=false;save();drawStage();},
-  reasy:function(){var k=R.deck[R.i];srsRate(k,'easy');R.ok++;addXP(3);R.i++;R.flip=false;save();drawStage();},
+  rgood:function(){var k=R.deck[R.i];srsRate(k,'good');R.ok++;missionProgress('words',1);addXP(2);R.i++;R.flip=false;save();drawStage();},
+  rhard:function(){var k=R.deck[R.i];srsRate(k,'hard');R.hard=(R.hard||0)+1;missionProgress('words',1);addXP(1);R.i++;R.flip=false;save();drawStage();},
+  reasy:function(){var k=R.deck[R.i];srsRate(k,'easy');R.ok++;missionProgress('words',1);addXP(3);R.i++;R.flip=false;save();drawStage();},
   rbad:function(){var k=R.deck[R.i];srsRate(k,'again');R.forgot=(R.forgot||0)+1;R.i++;R.flip=false;save();drawStage();},
   rnew:function(){R=null;render();},
   rnewwords:function(){var c=srsAddNew(10);R=null;if(c){toast('Добавлено новых слов: '+c+'. Начинаем!');}else{toast('Новых слов пока нет — ты уже добавил весь словарь.');}render();},
@@ -2403,11 +2601,21 @@ var ACT={
   dnext:function(){Dd.i++;Dd.res=null;Dd.val='';drawStage();if(Dd.i<Dd.items.length){say(Dd.items[Dd.i]);}},
   llvl:function(el){T.llvl=el.dataset.v;render();},
   pcat:function(el){T.pcat=parseInt(el.dataset.v,10);render();},
+  examText:function(el){
+    if(!Q||Q.pick!==null)return;
+    var input=el.querySelector('#examTextAnswer'),answer=input?input.value.trim():'',it=Q.items[Q.i];
+    if(!answer){toast('Напиши ответ перед проверкой.');return;}
+    Q.pick=answer;
+    var ok=norm(answer)===norm(it.a)||strip(norm(answer))===strip(norm(it.a));
+    if(ok){Q.score++;Q.xp+=10;addXP(10);}else{recordLearningMistake('writing',it.p,answer,it.a,it.e||'');}
+    drawStage();
+  },
   pick:function(el){
     if(!Q||Q.pick!==null){return;}
     var it=Q.items[Q.i];Q.pick=parseInt(el.dataset.k,10);
     var ok=it.o[Q.pick]===it.a;
-    if(ok){Q.score++;Q.xp+=10;addXP(10);}
+    if(ok){Q.score++;Q.xp+=10;addXP(10);if(it.weakKey&&S.mistakes){var weak=S.mistakes.find(function(x){return x.prompt===it.weakKey;});if(weak){weak.count=Math.max(0,(weak.count||1)-1);if(!weak.count)S.mistakes=S.mistakes.filter(function(x){return x!==weak;});save();}}}
+    else{recordLearningMistake('quiz',it.p,it.o[Q.pick],it.a,it.e||'');}
     if(it.onAnswer){it.onAnswer(ok);save();}
     drawStage();
     var fb=$('#fb');if(fb&&fb.scrollIntoView){fb.scrollIntoView({block:'nearest'});}
