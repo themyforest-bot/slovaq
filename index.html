@@ -44,6 +44,29 @@
 .ai-error-meta{font-size:12px;color:var(--muted);margin-top:5px}
 .ai-error-empty{font-size:13px;color:var(--muted);padding:8px 0}
 
+
+/* UX refinement: readable exercise flow, Slovak input and touch targets */
+.dia-pad{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:9px 0 12px}
+.dia-key{min-width:0;min-height:40px;border:1px solid var(--line);border-radius:9px;background:var(--bg-soft);color:var(--fg);font:700 1rem var(--font-display);cursor:pointer}
+.dia-key:focus-visible,.opt:focus-visible,.btn:focus-visible,.nav a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.dia-key:active{background:var(--blue-tint);border-color:var(--blue)}
+.dia-pad-wrap{margin:8px 0 12px}
+.week-goal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.week-goal-head span{font-size:.78rem;font-weight:800;color:var(--muted)}
+.week-goal-track{height:7px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:12px}
+.week-goal-track i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .25s ease}
+.week-goal-note{margin:8px 0 0;line-height:1.45}
+.quiz-key-hint{margin:-6px 0 12px}
+.opt{min-height:48px}
+@media(max-width:520px){
+  .dia-pad{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+  .dia-key{min-height:42px}
+  .home-review{min-height:64px}
+  .nav a{min-height:48px;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 </style><style>
 /* Slovaq home refresh — editorial dashboard */
 .home-redesign{gap:17px;padding-top:2px}
@@ -1782,6 +1805,11 @@ function blocks(bs){
 }
 
 /* ---------- квиз-движок ---------- */
+function diaPadHTML(targetId){
+  var chars=['á','ä','č','ď','é','í','ľ','ň','ó','ô','ŕ','š','ť','ú','ý','ž'];
+  return '<div class="dia-pad" role="group" aria-label="Словацкие буквы">'+chars.map(function(ch){return '<button type="button" class="dia-key" data-act="insertDia" data-target="'+targetId+'" data-char="'+ch+'" aria-label="Вставить '+ch+'">'+ch+'</button>';}).join('')+'</div>';
+}
+
 function startQuiz(cfg){
   var items=cfg.items.map(function(it){var c={};for(var k in it){c[k]=it[k];}c.o=it.o?shuf(it.o):[];return c;});
   Q={title:cfg.title,items:items,i:0,pick:null,score:0,xp:0,done:false,onFinish:cfg.onFinish,restart:cfg.restart,backHref:cfg.backHref,backText:cfg.backText};
@@ -1796,10 +1824,10 @@ function quizHTML(){
       '<div class="acts"><button class="btn" data-act="qagain">Ещё раз</button><a class="btn ghost" href="'+Q.backHref+'">'+esc(Q.backText)+'</a></div></div>';
   }
   var it=Q.items[Q.i],picked=Q.pick!==null;
-  var h='<div class="qhead"><div class="bar"><i style="width:'+Math.round(Q.i/n*100)+'%"></i></div><span>'+(Q.i+1)+'/'+n+'</span></div>';
+  var h='<div class="qhead"><div class="bar" role="progressbar" aria-label="Прогресс задания" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+(Q.i+1)+'"><i style="width:'+Math.round((Q.i+1)/n*100)+'%"></i></div><span>'+(Q.i+1)+'/'+n+'</span></div><p class="quiz-key-hint muted small">На компьютере: 1–4 — выбрать ответ · Enter — продолжить</p>';
   h+='<div class="qcard"><div class="qp">'+it.p+'</div>'+(it.s?'<div class="qsub">'+it.s+'</div>':'')+(it.hear?'<div style="margin-top:10px">'+sayBtn(it.hear)+'</div>':'')+'</div>';
   if(it.type==='text'){
-    if(!picked)h+='<form data-act="examText" class="exam-writing"><label for="examTextAnswer"><b>Напиши ответ по-словацки</b></label><input id="examTextAnswer" autocomplete="off" placeholder="Твой ответ…" required><button class="btn full" type="submit">Проверить ответ</button></form>';
+    if(!picked)h+='<form data-act="examText" class="exam-writing"><label for="examTextAnswer"><b>Напиши ответ по-словацки</b></label><input id="examTextAnswer" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Твой ответ…" required>'+diaPadHTML('examTextAnswer')+'<button class="btn full" type="submit">Проверить ответ</button></form>';
   }else{
     h+='<div class="opts">'+it.o.map(function(o,k){
       var cls='';
@@ -1942,7 +1970,7 @@ function homeView(){
   var h='<div class="stack home-redesign">';
   h+='<section class="hero home-hero"><div class="home-hero-copy"><div class="home-kicker"><span class="flag"></span> ТВОЙ СЛОВАЦКИЙ · '+S.level+'</div><h1>'+hello+'! <span class="wave">👋</span></h1><p>'+(left?'Ещё '+left+' XP — и дневная цель будет выполнена.':'Ты выполнил дневную цель. Отличная работа!')+'</p><a class="home-cta" href="#lesson-'+nl.id+'"><span class="play-dot">'+ico('right')+'</span><span><b>Продолжить обучение</b><small>'+esc(nl.title)+' · '+nl.lvl+'</small></span><span class="cta-arrow">'+ico('right')+'</span></a></div><div class="home-hero-art">'+sceneSVG()+'</div><div class="home-streak">'+ico('flame')+' '+streak()+' '+(streak()===1?'день':'дней')+' подряд</div></section>';
   h+='<section class="home-metrics"><div class="metric metric-level"><span class="metric-icon">'+ico('chart')+'</span><div><small>Уровень</small><b>'+S.level+'</b><em>'+done+' из '+total+' уроков</em></div><div class="metric-track"><i style="width:'+Math.round(done/Math.max(1,total)*100)+'%"></i></div></div>';
-  h+='<div class="metric metric-streak"><span class="metric-icon">'+ico('flame')+'</span><div><small>Серия</small><b>'+streak()+' '+(streak()===1?'день':'дней')+'</b><em>Не прерывай ритм</em></div></div>';
+  h+='<div class="metric metric-streak"><span class="metric-icon">'+ico('flame')+'</span><div><small>Серия</small><b>'+streak()+' '+(streak()===1?'день':'дней')+'</b><em>В своём комфортном темпе</em></div></div>';
   h+='<div class="metric metric-goal"><span class="metric-icon">'+ico('target')+'</span><div><small>Цель на сегодня</small><b>'+g+' XP</b><em>'+x+' / '+g+' XP</em></div><div class="metric-track"><i style="width:'+pct+'%"></i></div></div></section>';
   h+=dailyMissionView();
   var ach=achievementData(),achTotal=14,achOpen=[ach.lessonDone>=1,ach.lessonDone>=5,ach.lessonDone>=15,ach.totalXP>=50,ach.totalXP>=250,ach.totalXP>=1000,ach.activeDays>=3,ach.activeDays>=7,ach.reviewCount>=10,ach.reviewCount>=30,ach.missions>=3,ach.examCount>=1,ach.adaptive>=5,ach.aiErrors>=10].filter(Boolean).length;
@@ -1951,6 +1979,7 @@ function homeView(){
   h+='<a class="home-achievement" href="#analytics"><span class="home-ach-icon">📊</span><span><b>Моя аналитика</b><small>Результаты, слабые места и персональный план</small></span><span class="home-ach-arrow">'+ico('right')+'</span></a>';
   h+='<div class="home-section-head"><h2>'+ico('book')+' Следующий урок</h2><a href="#lessons">Все уроки '+ico('right')+'</a></div>';
   h+='<a class="card home-next" href="#lesson-'+nl.id+'"><div class="home-next-art t-'+nl.tint+'"><span>'+EMO[nl.id]+'</span></div><div class="home-next-copy"><span class="badge">Урок '+nl.n+' · '+nl.lvl+'</span><h2>'+esc(nl.title)+'</h2><p>'+esc(nl.sub)+'</p><small>'+ico('clock')+' Около 8 минут</small></div><span class="home-next-arrow">'+ico('right')+'</span></a>';
+  h+='<a class="home-review" href="#review"><span class="review-icon">'+ico('clock')+'</span><span><b>Есть 5 минут? Сделай короткую практику</b><small>'+(due?due+' слов ждут повторения · можно начать с них':'Повтори знакомые слова и закрепи их в памяти')+'</small></span>'+ico('right')+'</a>';
   if(due){h+='<a class="home-review" href="#review"><span class="review-icon">'+ico('repeat')+'</span><span><b>Пора повторить слова</b><small>'+due+' '+(due%10===1&&due%100!==11?'слово':'слов')+' ждут повторения · 3–5 минут</small></span>'+ico('right')+'</a>';}
   h+='<a class="gerlach-card" href="#gerlach"><span class="gerlach-copy"><span class="eyebrow">СЛОВАКИЯ · ВЫСОКИЕ ТАТРЫ</span><h2>Герлаховский Штит</h2><p>2 655 м · высшая вершина Словакии и Карпат</p><span class="gerlach-pill">Открыть историю вершины →</span></span></a>';
   h+='<div class="home-section-head home-tools-head"><h2>'+ico('sparkles')+' Тренируй навыки</h2><a href="#practice">Все упражнения '+ico('right')+'</a></div>';
@@ -2141,7 +2170,7 @@ function dictHTML(){
   var k=Dd.items[Dd.i],w=wordIndex()[k];
   var h='<div class="qhead"><div class="bar"><i style="width:'+Math.round(Dd.i/n*100)+'%"></i></div><span>'+(Dd.i+1)+'/'+n+'</span></div>';
   h+='<div class="qcard" style="text-align:center"><div class="qp">Что вы слышите?</div><div style="margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+sayBtn(k)+slowBtn()+'</div><div class="qsub">Подсказка: '+esc(w.ru)+'</div></div>';
-  h+='<form data-act="dsubmit"><input id="dans" class="dinput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Ваш ответ"'+(Dd.res?' disabled value="'+esc(Dd.val)+'"':'')+'>'+(Dd.res?'':'<button class="btn full" type="submit">Проверить</button>')+'</form>';
+  h+='<form data-act="dsubmit"><input id="dans" class="dinput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Ваш ответ"'+(Dd.res?' disabled value="'+esc(Dd.val)+'"':'')+'>'+(Dd.res?'':'<div class="dia-pad-wrap"><span class="muted small">Словацкие буквы</span>'+diaPadHTML('dans')+'</div><button class="btn full" type="submit">Проверить</button>')+'</form>';
   if(Dd.res){
     var ok=Dd.res==='ok',al=Dd.res==='almost';
     h+='<div class="fb '+(ok?'ok':'bad')+'"><h3>'+(ok?'Верно, +5 XP':(al?'Почти: проверьте знаки':'Не совсем'))+'</h3><div>Правильно: <b>'+esc(w.sk)+'</b> '+w.tr+' — '+esc(w.ru)+'</div>'+(w.n?'<div>'+w.n+'</div>':'')+'<div class="row">'+sayBtn(w.sk)+'<button class="btn" data-act="dnext">'+(Dd.i+1>=n?'Результат':'Дальше')+' '+ico('right')+'</button></div></div>';
@@ -2196,7 +2225,7 @@ var AI_CHAT_KEY='slovaq_ai_chat_history_v1';
 function aiLoadChat(){try{var a=JSON.parse(localStorage.getItem(AI_CHAT_KEY)||'[]');return Array.isArray(a)?a.slice(-30):[];}catch(e){return [];}}
 var AITalk={messages:aiLoadChat(),busy:false,recognition:null};
 function aiSaveChat(){try{localStorage.setItem(AI_CHAT_KEY,JSON.stringify(AITalk.messages.slice(-30)));}catch(e){}}
-function aiEndpoint(){try{return localStorage.getItem('slovaq_ai_endpoint')||'';}catch(e){return '';}}
+function aiEndpoint(){try{return localStorage.getItem('slovaq_ai_endpoint')||'https://slovaq-ai.themyforest.workers.dev/chat';}catch(e){return 'https://slovaq-ai.themyforest.workers.dev/chat';}}
 
 var AI_ERROR_KEY='slovaq_ai_error_journal_v1';
 function aiLoadErrors(){
@@ -2399,10 +2428,11 @@ function sceneSVG(){
     '<g transform="translate(216 56)">'+buddy()+'</g></svg>';
 }
 function weekHTML(){
-  var names=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],now=new Date(),wd=(now.getDay()+6)%7,h='';
-  for(var i=0;i<7;i++){var d=new Date();d.setDate(now.getDate()-wd+i);var on=S.xp[dstr(d)]>0;
-    h+='<div class="day'+(on?' on':'')+(i===wd?' now':'')+'" aria-label="'+names[i]+(on?': занятие было':': занятия нет')+'"><i>'+(on?'✓':'')+'</i>'+names[i]+'</div>';}
-  return '<section class="card"><h2 style="margin-bottom:12px">Ваша неделя</h2><div class="week">'+h+'</div></section>';
+  var names=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],now=new Date(),wd=(now.getDay()+6)%7,h='',active=0;
+  for(var i=0;i<7;i++){var d=new Date();d.setDate(now.getDate()-wd+i);var on=S.xp[dstr(d)]>0;if(on)active++;
+    h+='<div class="day'+(on?' on':'')+(i===wd?' now':'')+'" aria-label="'+names[i]+(on?': занятие было':': день отдыха или без занятия')+'"><i>'+(on?'✓':'')+'</i>'+names[i]+'</div>';}
+  var target=4,pct=Math.min(100,Math.round(active/target*100));
+  return '<section class="card"><div class="week-goal-head"><h2 style="margin-bottom:12px">Твоя неделя</h2><span>'+active+' / '+target+' занятий</span></div><div class="week">'+h+'</div><div class="week-goal-track" role="progressbar" aria-label="Недельная цель" aria-valuemin="0" aria-valuemax="'+target+'" aria-valuenow="'+Math.min(active,target)+'"><i style="width:'+pct+'%"></i></div><p class="muted small week-goal-note">'+(active>=target?'Недельная цель выполнена — отличный результат!':'Любые '+target+' дня практики за неделю — хорошая цель. Пропущенные дни не обнуляют прогресс.')+'</p></section>';
 }
 function wotdHTML(){
   var all=[];LESSONS.forEach(function(L){if(L.lvl===S.level){all=all.concat(L.vocab);}});
@@ -2452,6 +2482,16 @@ function render(){
 
 /* ---------- действия ---------- */
 var ACT={
+  insertDia:function(el){
+    var id=el.dataset.target,input=document.getElementById(id),ch=el.dataset.char;
+    if(!input||!ch||input.disabled)return;
+    var start=typeof input.selectionStart==='number'?input.selectionStart:input.value.length;
+    var end=typeof input.selectionEnd==='number'?input.selectionEnd:input.value.length;
+    input.value=input.value.slice(0,start)+ch+input.value.slice(end);
+    var pos=start+ch.length;input.focus();if(input.setSelectionRange)input.setSelectionRange(pos,pos);
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+  },
+
   aiSend:function(el){var input=document.getElementById('aiInput');aiSendMessage(input?input.value:'');},
   aiSaveEndpoint:function(){var input=document.getElementById('aiEndpoint'),v=input?input.value.trim():'';if(!v){toast('Вставь адрес AI-сервера.');return;}try{new URL(v);localStorage.setItem('slovaq_ai_endpoint',v);toast('Адрес AI-сервера сохранён.');render();}catch(e){toast('Проверь URL сервера.');}},
   aiForgetEndpoint:function(){try{localStorage.removeItem('slovaq_ai_endpoint');}catch(e){}toast('AI-сервер отключён.');render();},
@@ -2650,6 +2690,20 @@ var ACT={
   },
   qagain:function(){if(Q&&Q.restart){Q.restart();}}
 };
+
+document.addEventListener('keydown',function(e){
+  if(!Q||Q.done||e.altKey||e.ctrlKey||e.metaKey)return;
+  var tag=(e.target&&e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea'||tag==='select'||e.target.isContentEditable)return;
+  if(/^[1-4]$/.test(e.key)&&Q.pick===null){
+    var idx=Number(e.key)-1,opts=document.querySelectorAll('#stage .opt');
+    if(opts[idx]&&!opts[idx].disabled){e.preventDefault();opts[idx].click();}
+  }else if(e.key==='Enter'&&Q.pick!==null){
+    var next=document.querySelector('#stage [data-act="next"]');
+    if(next){e.preventDefault();next.click();}
+  }
+});
+
 document.addEventListener('click',function(e){
   var el=e.target.closest?e.target.closest('[data-act]'):null;
   if(!el){return;}
